@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keval Kandoriya</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/factorial.js" defer></script>
+</head>
+<body data-bs-theme="light">
+  <header class="mb-5 light-gray-header">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTML5" class="me-3">HTML5</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" class="me-3">JavaScript</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a>
+        </div>
+        <div class="d-flex align-items-center">
+          <div class="btn-group me-2">
+            <button class="btn btn-secondary btn-sm" data-bs-theme-value="dark">Dark</button>
+          </div>
+          <div class="btn-group me-2">
+            <button class="btn btn-light btn-sm" data-bs-theme-value="light">Light</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm">Contact Me</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="text-center mb-4">Online Factorial Calculator</h1>
+    <div class="row mb-3">
+      <div class="col-2 d-flex justify-content-end align-items-center">
+        <label for="numberInput" class="form-label mb-0">Enter a number:</label>
+      </div>
+      <div class="col-10 d-flex align-items-center">
+        <input type="number" id="numberInput" class="form-control w-50">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-2 d-flex justify-content-end align-items-center">
+        <button class="btn btn-secondary" onclick="calculateFactorial()">Enter</button>
+      </div>
+      <div class="col-10 d-flex align-items-center">
+        <div id="output" class="output-screen p-2">Output will be displayed here...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center light-gray-header mt-3 p-2">
+    &copy; 2025 Keval Kandoriya - All rights reserved.
+  </footer>
+
+  <script>
+    // factorial.js logic
+    function calculateFactorial() {
+      const input = document.getElementById('numberInput').value;
+      const output = document.getElementById('output');
+
+      if (input === '' || input < 0) {
+        output.innerText = 'Please enter a non-negative integer.';
+        return;
+      }
+
+      let factorial = 1;
+      for (let i = 1; i <= input; i++) {
+        factorial *= i;
+      }
+
+      output.innerText = `${input}! = ${factorial}`;
+    }
+
+    // Dark/Light mode toggle
+    document.addEventListener('click', (e) => {
+      if (e.target.dataset.bsThemeValue) {
+        document.body.setAttribute('data-bs-theme', e.target.dataset.bsThemeValue);
+      }
+    });
+  </script>
+
+  <style>
+    /* style.scss compiled to style.css */
+    :root {
+      --primary: red;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    [data-bs-theme="dark"] {
+      background-color: #121212;
+      color: white;
+    }
+
+    [data-bs-theme="light"] {
+      background-color: white;
+      color: black;
+    }
+
+    h1 {
+      color: var(--primary);
+    }
+
+    .light-gray-header {
+      background-color: #f1f1f1;
+      padding: 10px 0;
+    }
+
+    .output-screen {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      min-height: 40px;
+      background: #fafafa;
+    }
+  </style>
+</body>
+</html>
